@@ -1,8 +1,10 @@
 name: Check and Sync HaGeZi to ControlD
+run-name: ${{ inputs.trigger == 'cron' && 'Scheduled sync (cron-job.org)' || github.workflow }}
 
 on:
-  schedule:
-    - cron: '17 */2 * * *'
+  # GitHub's own schedule stopped firing in this fork, so cron-job.org starts
+  # this workflow every 2 hours through the GitHub API with the request body
+  # {"ref":"main","inputs":{"trigger":"cron"}}
   workflow_dispatch:
     inputs:
       profile:
@@ -24,6 +26,14 @@ on:
         type: boolean
         required: false
         default: false
+      trigger:
+        description: 'Started by (leave as manual; cron-job.org sends cron)'
+        type: choice
+        options:
+          - manual
+          - cron
+        required: false
+        default: manual
 
 concurrency:
   group: controld-sync
