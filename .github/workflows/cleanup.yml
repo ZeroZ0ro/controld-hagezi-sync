@@ -27,7 +27,8 @@ jobs:
     if: >
       github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'schedule'
+      (github.event.workflow_run.event == 'schedule' ||
+      github.event.workflow_run.display_title == 'Scheduled sync (cron-job.org)')
     steps:
       - name: Delete logs for the completed run
         env:
